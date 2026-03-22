@@ -1,0 +1,27 @@
+nav {
+    background-color: #202020;
+    margin: 0 auto;
+}
+
+ul {
+    display: flex;
+    padding: 20px;
+    gap: 1cm;
+    justify-content: center;
+}
+
+li {
+    list-style: none;
+
+
+}
+li a {
+    text-decoration: none;
+    text-align: center;
+    color: white;
+}
+
+li a:hover {
+    text-decoration: underline;
+    color: olive;
+}

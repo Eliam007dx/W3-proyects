@@ -1,0 +1,134 @@
+<title>4</title>
+<!DOCTYPE html>
+<html>
+<head>
+     <nav>
+<ul>
+<li><a href="index.html" >Parte 1</a></li>
+<li><a href="Proyecto2.html" >Parte 2</a></li>
+<li><a href="Proyecto3.html" >Parte 3</a></li>
+<li><a href="Proyecto 5.html" >Parte 5</a></li>
+<link rel="stylesheet" href="Nav.css">
+</ul>
+</nav>
+<style>
+/* Estilos compartidos para ambos modales */
+.modal-overlay, .bb-overlay {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+/* Clase para mostrar el modal */
+.modal-overlay.show, .bb-overlay.show {
+  display: block;
+}
+
+.modal-box, .bb-box {
+  background: white;
+  width: 90%;
+  max-width: 400px;
+  margin: 100px auto;
+  padding: 20px;
+  border-radius: 10px;
+  position: relative;
+}
+h1 {
+  text-align: center;
+}
+h2 {
+  text-align: center;
+}
+
+
+.modal-close, .bb-close {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  font-size: 24px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+
+<h1>JavaScript Project</h1>
+<h2>Modal Popup</h2>
+
+<button id="openBtn">Buenos dias</button>
+<button id="bbopen">Buenas tardes</button>
+
+<div id="modal" class="modal-overlay">
+  <div class="modal-box">
+    <button id="closeBtn" class="modal-close">×</button>
+    <h3>Saludo de cortezia</h3>
+    <p>Usado en la mañana </p>
+  </div>
+</div>
+
+<div id="bb" class="bb-overlay">
+  <div class="bb-box">
+    <button id="closeBtnBB" class="bb-close">×</button>
+    <h3>Saludo de cortezia</h3>
+    <p>Usado en la tarde</p>
+  </div>
+</div>
+
+<script>
+// Selección de elementos
+const modal = document.getElementById("modal");
+const bb = document.getElementById("bb");
+
+const openBtn = document.getElementById("openBtn");
+const bbopen = document.getElementById("bbopen");
+
+const closeBtn = document.getElementById("closeBtn");
+const closeBtnBB = document.getElementById("closeBtnBB");
+
+// Funciones para el primer modal
+function openModal() {
+  modal.classList.add("show");
+}
+function closeModal() {
+  modal.classList.remove("show");
+}
+
+// Funciones para el segundo modal
+function openBB() {
+  bb.classList.add("show");
+}
+function closeBB() {
+  bb.classList.remove("show");
+}
+
+// Eventos
+openBtn.addEventListener("click", openModal);
+closeBtn.addEventListener("click", closeModal);
+
+bbopen.addEventListener("click", openBB);
+closeBtnBB.addEventListener("click", closeBB);
+
+/* Cerrar al hacer clic fuera o presionar Escape */
+window.addEventListener("click", function (event) {
+  if (event.target === modal) closeModal();
+  if (event.target === bb) closeBB();
+});
+
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape") {
+    closeModal();
+    closeBB();
+  }
+});
+</script>
+
+</body>
+</html>
